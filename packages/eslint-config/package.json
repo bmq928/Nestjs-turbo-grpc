@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./nest": "./nest.js"
+    "./nest": "./nest.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

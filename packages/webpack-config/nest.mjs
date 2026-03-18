@@ -1,22 +1,21 @@
-const path = require('node:path')
-const nodeExternals = require('webpack-node-externals')
-const swcDefaultConfig =
-  require('@nestjs/cli/lib/compiler/defaults/swc-defaults').swcDefaultsFactory()
-    .swcOptions
-const alias = {
+import swcDefaultConfig from '@nestjs/cli/lib/compiler/defaults/swc-defaults'
+import path from 'node:path'
+import nodeExternals from 'webpack-node-externals'
+
+const ALIAS = {
   '@repo/catalog-core': path.resolve(
     __dirname,
     '../../packages/catalog-core/src'
   ),
 }
 
-module.exports = function (options, webpack) {
+export default function (options, webpack) {
   const isOrmBuild = process.env.ORM_BUILD === 'true'
   const patch = isOrmBuild ? ormPatch : {}
   const appConfig = {
     ...options,
     externals: [nodeExternals({ allowlist: [/^@repo\//] })],
-    resolve: { ...options.resolve, alias },
+    resolve: { ...options.resolve, alias: ALIAS },
     module: {
       rules: [
         {
@@ -28,7 +27,7 @@ module.exports = function (options, webpack) {
           exclude: /node_modules/,
           include: [
             path.resolve(process.cwd(), 'src'),
-            ...Object.values(alias),
+            ...Object.values(ALIAS),
           ],
         },
         // use ts-loader instead of swc-loader because not working with swagger plugin

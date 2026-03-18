@@ -36,6 +36,6 @@ export default [
     },
   },
   {
-    ignores: ['webpack.config.js', 'eslint.config.js', 'prettier.config.js'],
+    ignores: ['webpack.config.mjs', 'eslint.config.mjs', 'prettier.config.mjs'],
   },
 ]
