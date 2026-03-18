@@ -1,9 +1,8 @@
 {
   "name": "@repo/catalog-core",
   "version": "0.0.0",
-  "type": "module",
   "private": true,
   "exports": {
-    "./nest": "./nest.js"
+    ".": "./src/index.ts"
   }
 }

@@ -53,7 +53,8 @@
     "@repo/eslint-config": "*",
     "@repo/prettier-config": "*",
     "@repo/typescript-config": "*",
-    "@repo/webpack-config": "*"
+    "@repo/webpack-config": "*",
+    "@repo/catalog-core": "*"
   },
   "jest": {
     "moduleFileExtensions": [

@@ -4,7 +4,10 @@ const swcDefaultConfig =
   require('@nestjs/cli/lib/compiler/defaults/swc-defaults').swcDefaultsFactory()
     .swcOptions
 const alias = {
-  '@repo/core': path.resolve(__dirname, '../../packages/core/src'),
+  '@repo/catalog-core': path.resolve(
+    __dirname,
+    '../../packages/catalog-core/src'
+  ),
 }
 
 module.exports = function (options, webpack) {
