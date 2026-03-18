@@ -1,3 +1,1 @@
-import base from '../prettier-config/base.mjs'
-
-export default base
+export { default as default } from '@repo/prettier-config/base'

@@ -1,3 +1,1 @@
-import base from '@repo/prettier-config/base'
-
-export default base
+export { default as default } from '@repo/prettier-config/base'

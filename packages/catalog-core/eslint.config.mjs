@@ -1,3 +1,1 @@
-import config from '@repo/eslint-config/nest'
-
-export default config
+export { default as default } from '@repo/eslint-config/nest'
