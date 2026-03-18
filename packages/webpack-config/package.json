@@ -1,0 +1,15 @@
+{
+  "name": "@repo/webpack-config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./nest": "./nest.js"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.16",
+    "@nestjs/swagger": "^11.2.6",
+    "swc-loader": "^0.2.7",
+    "ts-loader": "^9.5.4",
+    "webpack-node-externals": "^3.0.0"
+  }
+}

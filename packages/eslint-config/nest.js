@@ -35,4 +35,7 @@ export default [
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
+  {
+    ignores: ['webpack.config.js', 'eslint.config.js', 'prettier.config.js'],
+  },
 ]
