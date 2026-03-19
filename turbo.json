@@ -12,7 +12,8 @@
       ],
       "outputs": [
         ".next/**",
-        "!.next/cache/**"
+        "!.next/cache/**",
+        "dist/**"
       ]
     },
     "lint": {
@@ -25,13 +26,25 @@
         "^check-types"
       ]
     },
+    "buf-gen": {
+      "dependsOn": [
+        "^buf-gen"
+      ]
+    },
+    "format": {
+      "dependsOn": [
+        "^format"
+      ]
+    },
     "dev": {
       "cache": false,
       "persistent": true
     },
-    "start:dev": {
-      "cache": false,
-      "persistent": true
+    "start": {
+      "dependsOn": [
+        "^build",
+        "^start"
+      ]
     }
   }
 }

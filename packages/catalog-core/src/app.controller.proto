@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package catalog.core;
+
+service App {
+  rpc GetHello (GetHelloRequest) returns (GetHelloResponse);
+}
+
+message GetHelloRequest {}
+
+message GetHelloResponse {
+  string message = 1;
+}

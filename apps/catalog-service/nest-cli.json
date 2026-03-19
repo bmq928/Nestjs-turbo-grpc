@@ -5,15 +5,7 @@
   "compilerOptions": {
     "deleteOutDir": true,
     "webpack": true,
-    "webpackConfigPath": "webpack.config.js",
-    "assets": [
-      {
-        "include": "../../packages/*/src/**/*",
-        "watchAssets": true
-      }
-    ],
-    "plugins": [
-      "@nestjs/swagger"
-    ]
+    "assets": [],
+    "plugins": []
   }
 }

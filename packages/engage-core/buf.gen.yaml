@@ -1,0 +1,12 @@
+version: v2
+inputs:
+  - directory: src
+plugins:
+  # - local: protoc-gen-es
+  - remote: buf.build/community/stephenh-ts-proto
+    out: ../grpc-pb/src/engage-core
+    opt:
+      - nestJs=true
+      - addGrpcMetadata=true
+      - outputIndex=true
+      - returnObservable=true

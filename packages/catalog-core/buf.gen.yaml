@@ -1,0 +1,16 @@
+version: v2
+inputs:
+  - directory: src
+  # - directory: .
+  #   paths:
+  #     - src/main.proto
+plugins:
+  # - local: protoc-gen-es
+  - remote: buf.build/community/stephenh-ts-proto
+    out: ../grpc-pb/src/catalog-core
+    opt:
+      - nestJs=true
+      - addGrpcMetadata=true
+      # - outputIndex=true
+      - outputIndex=false
+      - returnObservable=true

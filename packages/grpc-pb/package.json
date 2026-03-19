@@ -1,0 +1,11 @@
+{
+  "name": "@repo/grpc-pb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "exports": {
+    "./*": "./src/*"
+  }
+}

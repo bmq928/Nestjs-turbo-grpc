@@ -1,0 +1,28 @@
+{
+  "name": "@repo/engage-core",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"src/**/*.ts\"",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
+    "check-types": "tsc --noEmit",
+    "buf-gen": "buf generate"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/microservices": "^11.1.17",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.66.1",
+    "@repo/eslint-config": "*",
+    "@repo/grpc-pb": "*",
+    "@repo/prettier-config": "*",
+    "@repo/typescript-config": "*"
+  }
+}

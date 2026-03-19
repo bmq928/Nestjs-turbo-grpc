@@ -1,6 +1,7 @@
-// @ts-check
 import eslint from '@eslint/js'
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
+import eslintConfigPrettier from 'eslint-config-prettier'
+import 'eslint-plugin-only-warn'
+import turboPlugin from 'eslint-plugin-turbo'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
@@ -8,12 +9,10 @@ import tseslint from 'typescript-eslint'
  * @type {import("eslint").Linter.Config[]}
  * */
 export default [
-  {
-    ignores: ['eslint.config.mjs'],
-  },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
-  eslintPluginPrettierRecommended,
+  turboPlugin.configs['flat/recommended'],
+  eslintConfigPrettier,
   {
     languageOptions: {
       globals: {
@@ -32,10 +31,9 @@ export default [
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
-      'prettier/prettier': ['error', { endOfLine: 'auto' }],
     },
   },
   {
-    ignores: ['webpack.config.mjs', 'eslint.config.mjs', 'prettier.config.mjs'],
+    ignores: ['webpack.config.js', 'eslint.config.mjs', 'prettier.config.mjs'],
   },
 ]
