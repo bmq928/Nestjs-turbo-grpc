@@ -1,18 +1,14 @@
 import { Metadata } from '@grpc/grpc-js'
 import { Controller } from '@nestjs/common'
-import {
-  AppServiceController,
-  GetHelloRequest,
-  GetHelloResponse,
-} from '@repo/grpc-pb/catalog-core/app.controller.js'
+import { catalog as catalogGrpc } from '@repo/grpc-pb/catalog-core'
 import { Observable } from 'rxjs'
 
 @Controller()
-export class AppController implements AppServiceController {
+export class AppController implements catalogGrpc.AppController {
   getHello(
-    _request: GetHelloRequest,
+    _request: catalogGrpc.GetHelloRequest,
     _metadata?: Metadata,
-  ): Observable<GetHelloResponse> {
+  ): Observable<catalogGrpc.GetHelloResponse> {
     throw new Error('Method not implemented.')
   }
 }

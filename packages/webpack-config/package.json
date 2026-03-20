@@ -8,6 +8,7 @@
   "devDependencies": {
     "@nestjs/cli": "^11.0.16",
     "@nestjs/swagger": "^11.2.6",
+    "copy-webpack-plugin": "^14.0.0",
     "swc-loader": "^0.2.7"
   }
 }

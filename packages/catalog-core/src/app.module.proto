@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package catalog;
+
+import 'app.controller.proto';
+
+// prevent empty file error 
+message AppModule {}

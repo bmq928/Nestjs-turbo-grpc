@@ -3,7 +3,7 @@ inputs:
   - directory: src
   # - directory: .
   #   paths:
-  #     - src/main.proto
+  #     - src/index.proto
 plugins:
   # - local: protoc-gen-es
   - remote: buf.build/community/stephenh-ts-proto
@@ -11,6 +11,6 @@ plugins:
     opt:
       - nestJs=true
       - addGrpcMetadata=true
-      # - outputIndex=true
-      - outputIndex=false
+      - outputIndex=true
+      # - outputIndex=false
       - returnObservable=true

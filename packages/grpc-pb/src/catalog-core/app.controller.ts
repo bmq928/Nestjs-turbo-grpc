@@ -9,8 +9,6 @@ import type { Metadata } from "@grpc/grpc-js";
 import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
 import { Observable } from "rxjs";
 
-export const protobufPackage = "catalog.core";
-
 export interface GetHelloRequest {
 }
 
@@ -18,29 +16,27 @@ export interface GetHelloResponse {
   message: string;
 }
 
-export const CATALOG_CORE_PACKAGE_NAME = "catalog.core";
-
-export interface AppServiceClient {
+export interface AppClient {
   getHello(request: GetHelloRequest, metadata?: Metadata): Observable<GetHelloResponse>;
 }
 
-export interface AppServiceController {
+export interface AppController {
   getHello(request: GetHelloRequest, metadata?: Metadata): Observable<GetHelloResponse>;
 }
 
-export function AppServiceControllerMethods() {
+export function AppControllerMethods() {
   return function (constructor: Function) {
     const grpcMethods: string[] = ["getHello"];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
-      GrpcMethod("AppService", method)(constructor.prototype[method], method, descriptor);
+      GrpcMethod("App", method)(constructor.prototype[method], method, descriptor);
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
-      GrpcStreamMethod("AppService", method)(constructor.prototype[method], method, descriptor);
+      GrpcStreamMethod("App", method)(constructor.prototype[method], method, descriptor);
     }
   };
 }
 
-export const APP_SERVICE_NAME = "AppService";
+export const APP_SERVICE_NAME = "App";
