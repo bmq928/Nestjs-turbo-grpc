@@ -1,5 +1,6 @@
 {
   "name": "@repo/grpc-pb",
+  "version": "0.0.0",
   "private": true,
   "scripts": {
     "check-types": "tsc --noEmit"

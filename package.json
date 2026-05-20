@@ -18,9 +18,5 @@
   "engines": {
     "node": ">=18"
   },
-  "packageManager": "npm@11.9.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "packageManager": "pnpm@10.33.0"
 }
